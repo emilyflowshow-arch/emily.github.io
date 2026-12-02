@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, createContext, useContext } from 'react'
 import { Link } from 'react-router-dom'
 import './App.css'
 import { translations } from './translations'
+import Logo from './Logo'
 
 export const LangContext = createContext({ lang: 'he', t: translations.he, setLang: () => {} })
 
@@ -56,8 +57,8 @@ function Nav() {
       <nav className={`fixed inset-x-0 top-0 z-50 flex items-center justify-between px-6 md:px-12 transition-all duration-500 backdrop-blur-md
         ${scrolled ? 'py-3 bg-paper/95 border-b border-ink/8 shadow-sm' : 'py-3 bg-paper/85 border-b border-ink/8'}`}>
 
-        <a href="#" className="font-sans text-base font-black text-ink tracking-tight uppercase shrink-0">
-          Emily Flow
+        <a href="#" className="shrink-0 block" aria-label="Emily Flow">
+          <Logo className="h-11 md:h-12 w-auto block" />
         </a>
 
         {/* Desktop */}
@@ -110,7 +111,7 @@ function Nav() {
         transition-transform duration-300 ${open ? 'translate-x-0' : 'translate-x-full'}`}>
         <button onClick={() => setOpen(false)}
           className="absolute top-7 left-7 text-ink text-2xl font-light leading-none">✕</button>
-        <span className="font-black text-ink text-xl px-8 pb-6 border-b border-ink/10 uppercase tracking-tight">Emily Flow</span>
+        <span className="px-8 pb-6 border-b border-ink/10 block"><Logo className="h-14 w-auto block" /></span>
         <ul className="list-none mt-4 flex-1">
           {links.map(l => (
             <li key={l.href}>
@@ -568,7 +569,7 @@ function Contact() {
 function Footer() {
   return (
     <footer className="py-8 px-8 md:px-20 bg-ink border-t border-paper/5 flex flex-col md:flex-row items-center justify-between gap-4">
-      <span className="font-black text-paper text-lg uppercase tracking-tight">Emily Flow</span>
+      <Logo boxed={false} className="h-14 w-auto block" />
       <span className="text-[12px] text-paper/30 font-light tracking-wide">© 2026 אמילי פלואו · כל הזכויות שמורות</span>
     </footer>
   )

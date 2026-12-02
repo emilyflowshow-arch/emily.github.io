@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import Logo from '../../Logo'
 
 export default function HowToChoosePage() {
   useEffect(() => {
@@ -11,8 +12,8 @@ export default function HowToChoosePage() {
     <>
       {/* Nav */}
       <nav className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-8 md:px-16 py-5 bg-paper/97 backdrop-blur-md border-b border-ink/8 shadow-sm">
-        <Link to="/" className="font-sans text-lg font-black text-ink tracking-tight uppercase">
-          Emily Flow
+        <Link to="/" className="block shrink-0" aria-label="Emily Flow">
+          <Logo className="h-11 md:h-12 w-auto block" />
         </Link>
         <a href="https://wa.me/972544880750?text=%D7%94%D7%99%D7%99%20%D7%90%D7%9E%D7%99%D7%9C%D7%99%21%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%F0%9F%99%8F"
           target="_blank" rel="noopener"
@@ -252,7 +253,7 @@ export default function HowToChoosePage() {
       </main>
 
       <footer className="py-8 px-8 md:px-20 bg-ink border-t border-paper/5 flex flex-col md:flex-row items-center justify-between gap-4">
-        <Link to="/" className="font-black text-paper text-lg uppercase tracking-tight">Emily Flow</Link>
+        <Link to="/" className="block" aria-label="Emily Flow"><Logo boxed={false} className="h-14 w-auto block" /></Link>
         <span className="text-[12px] text-paper/30 font-light tracking-wide">© 2026 אמילי פלואו · כל הזכויות שמורות</span>
       </footer>
     </>
